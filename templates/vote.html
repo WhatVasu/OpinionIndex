@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5 animate-fade-in">
+    <div class="col-md-10">
+        <div class="card glass-card p-5 text-center border-0" style="position: relative; overflow: hidden;">
+            <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, var(--accent-primary) 0%, transparent 50%); opacity: 0.05; z-index: 0; pointer-events: none;"></div>
+            
+            <h2 class="display-5 fw-bold mb-3" style="color: var(--accent-primary); position: relative; z-index: 1;">{{ topic.title }}</h2>
+            <p class="lead mb-5 text-muted" style="position: relative; z-index: 1;">{{ topic.description }}</p>
+            
+            <form method="POST" action="{{ url_for('vote', topic_id=topic._id) }}" style="position: relative; z-index: 1;">
+                <h4 class="mb-5 text-uppercase tracking-wider fw-light" style="letter-spacing: 2px;">Cast Your Vote</h4>
+                
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-4">
+                        <button type="submit" name="vote_type" value="Yes" class="btn w-100 h-100 p-4 rounded-4" style="background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3); color: #00ff88; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(0, 255, 136, 0.2)'; this.style.boxShadow='0 0 20px rgba(0, 255, 136, 0.4)';" onmouseout="this.style.background='rgba(0, 255, 136, 0.1)'; this.style.boxShadow='none';">
+                            <h2 class="display-6 fw-bold mb-0">Yes</h2>
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" name="vote_type" value="No" class="btn w-100 h-100 p-4 rounded-4" style="background: rgba(255, 0, 85, 0.1); border: 1px solid rgba(255, 0, 85, 0.3); color: #ff0055; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 0, 85, 0.2)'; this.style.boxShadow='0 0 20px rgba(255, 0, 85, 0.4)';" onmouseout="this.style.background='rgba(255, 0, 85, 0.1)'; this.style.boxShadow='none';">
+                            <h2 class="display-6 fw-bold mb-0">No</h2>
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" name="vote_type" value="Mixed" class="btn w-100 h-100 p-4 rounded-4" style="background: rgba(255, 170, 0, 0.1); border: 1px solid rgba(255, 170, 0, 0.3); color: #ffaa00; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 170, 0, 0.2)'; this.style.boxShadow='0 0 20px rgba(255, 170, 0, 0.4)';" onmouseout="this.style.background='rgba(255, 170, 0, 0.1)'; this.style.boxShadow='none';">
+                            <h3 class="display-6 fw-bold mb-0">Mixed</h3>
+                        </button>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="mt-5 pt-4 border-top" style="border-color: rgba(255,255,255,0.05) !important; position: relative; z-index: 1;">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-light rounded-pill px-4" style="opacity: 0.7; transition: opacity 0.3s ease;" onmouseover="this.style.opacity='1';" onmouseout="this.style.opacity='0.7';">
+                    ← Back to Topics
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

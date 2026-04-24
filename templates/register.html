@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5 animate-fade-in">
+    <div class="col-md-6 col-lg-5">
+        <div class="card glass-card p-5 border-0" style="box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 240, 255, 0.1);">
+            <div class="text-center mb-5">
+                <div class="d-inline-block p-3 rounded-circle mb-3" style="background: rgba(0, 240, 255, 0.1); border: 1px solid var(--accent-primary-glow);">
+                    <h2 class="m-0">✨</h2>
+                </div>
+                <h2 class="fw-bold tracking-wider" style="color: var(--text-main);">Join OpinionLens</h2>
+                <p class="text-muted">Create your account to start voting</p>
+            </div>
+            
+            <form method="POST" action="{{ url_for('register') }}">
+                <div class="mb-4">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control form-control-lg" id="username" name="username" placeholder="Choose a unique username" required>
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control form-control-lg" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-5">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control form-control-lg" id="password" name="password" placeholder="Create a strong password" required>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-custom btn-lg py-3">Create Account</button>
+                </div>
+            </form>
+            
+            <div class="text-center mt-4 pt-4 border-top" style="border-color: var(--glass-border) !important;">
+                <p class="text-muted mb-0">Already have an account? <a href="{{ url_for('login') }}" style="color: var(--accent-primary); text-decoration: none; font-weight: 600;">Login here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

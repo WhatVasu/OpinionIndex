@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-5 animate-fade-in">
+    <div class="col-12 text-center">
+        <h1 class="display-4 fw-bold" style="background: linear-gradient(90deg, #fff, var(--accent-primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Active Polling Topics</h1>
+        <p class="lead text-muted mt-3">Cast your vote and analyze the volatility of public opinion.</p>
+    </div>
+</div>
+
+<div class="row g-4 animate-fade-in" style="animation-delay: 0.2s;">
+    {% for topic in topics %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card glass-card h-100 p-4 border-0">
+            <div class="card-body d-flex flex-column p-0">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h4 class="card-title fw-bold m-0" style="color: var(--accent-primary);">{{ topic.title }}</h4>
+                    <span class="badge" style="background: rgba(0, 240, 255, 0.1); color: var(--accent-primary); border: 1px solid var(--accent-primary-glow);">Active</span>
+                </div>
+                <p class="card-text flex-grow-1 text-light opacity-75 mb-4">{{ topic.description }}</p>
+                
+                <div class="mt-auto">
+                    <small class="text-muted d-block mb-4 fw-light"><i class="bi bi-calendar3"></i> Created: {{ topic.created_date.strftime('%Y-%m-%d') }}</small>
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('vote', topic_id=topic._id) }}" class="btn btn-outline-info rounded-pill fw-bold" style="border-color: var(--glass-border); color: #fff;">🗳️ Cast Vote</a>
+                        <a href="{{ url_for('dashboard', topic_id=topic._id) }}" class="btn btn-custom mt-2">📊 View Results</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center mt-5">
+        <div class="glass-card p-5 d-inline-block">
+            <h3 class="text-muted mb-0">No active topics available at the moment.</h3>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

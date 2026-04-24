@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-5 animate-fade-in">
+    <div class="col-12 text-center">
+        <h1 class="display-4 fw-bold" style="color: var(--accent-secondary); text-shadow: 0 0 15px rgba(112, 0, 255, 0.4);">Admin Dashboard</h1>
+        <p class="lead text-muted mt-2">Manage polling topics and platform settings.</p>
+    </div>
+</div>
+
+<div class="row g-4 animate-fade-in" style="animation-delay: 0.2s;">
+    <!-- Create Topic Form -->
+    <div class="col-lg-4">
+        <div class="card glass-card p-4 border-0 h-100">
+            <h3 class="mb-4 fw-bold" style="color: var(--accent-primary);">Create Topic</h3>
+            <form method="POST" action="{{ url_for('new_topic') }}">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Topic Title</label>
+                    <input type="text" class="form-control" id="title" name="title" required placeholder="e.g. Remote Work vs Office">
+                </div>
+                <div class="mb-4">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="5" required placeholder="Provide context for the voters..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-custom w-100 py-2">Publish Topic</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Active Topics Management -->
+    <div class="col-lg-8">
+        <div class="card glass-card p-4 border-0 h-100">
+            <h3 class="mb-4 fw-bold text-light">Manage Topics</h3>
+            <div class="table-responsive">
+                <table class="table table-borderless text-white align-middle" style="background: transparent;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--glass-border); color: var(--text-muted);">
+                            <th class="fw-light text-uppercase tracking-wider">Title</th>
+                            <th class="fw-light text-uppercase tracking-wider">Status</th>
+                            <th class="fw-light text-uppercase tracking-wider">Created</th>
+                            <th class="fw-light text-uppercase tracking-wider text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for topic in topics %}
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); transition: background 0.3s ease;" onmouseover="this.style.background='rgba(255,255,255,0.02)';" onmouseout="this.style.background='transparent';">
+                            <td class="py-3 fw-bold">{{ topic.title }}</td>
+                            <td class="py-3">
+                                {% if topic.active_status %}
+                                <span class="badge rounded-pill" style="background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3); color: #00ff88;">Active</span>
+                                {% else %}
+                                <span class="badge rounded-pill" style="background: rgba(255, 255, 255, 0.1); border: 1px solid var(--glass-border); color: var(--text-muted);">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td class="py-3 text-muted">{{ topic.created_date.strftime('%Y-%m-%d') }}</td>
+                            <td class="py-3 text-end">
+                                <a href="{{ url_for('dashboard', topic_id=topic._id) }}" class="btn btn-sm btn-outline-info rounded-pill px-3 me-2">View</a>
+                                {% if topic.active_status %}
+                                <form method="POST" action="{{ url_for('deactivate_topic', topic_id=topic._id) }}" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="return confirm('Are you sure you want to deactivate this topic? Voters will no longer be able to participate.')">Stop</button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-5">
+                                <div class="p-4 d-inline-block rounded-4" style="background: rgba(255,255,255,0.02); border: 1px dashed var(--glass-border);">
+                                    No topics found. Create your first topic!
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
